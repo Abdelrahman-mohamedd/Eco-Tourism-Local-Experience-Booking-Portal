@@ -1,0 +1,175 @@
+  :root {
+            --primary-green: #1a3a2a;
+            --accent-gold: #c5a35d;
+            --soft-cream: #f9f7f2;
+            --text-dark: #2d2d2d;
+            --success-green: #27ae60;
+            --warning-orange: #f39c12;
+            --danger-red: #e74c3c;
+        }
+        
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* بيحافظ على اللوجو شمال واليوزر يمين */
+  padding: 20px 48px;
+  background: rgba(253,252,250,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(74,124,89,0.12);
+  
+  /* إضافة دي ضرورية */
+  position: relative; 
+}
+
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 38px; height: 38px;
+  background: var(--forest);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--forest); }
+.logo-text span { color: var(--fern); }
+
+.nav-links {
+  display: flex; 
+  gap: 36px; 
+  list-style: none;
+
+  /* الكود السحري للتوسط */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+}
+.nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-light); transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--forest); font-weight: 700; }
+
+.nav-user { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.nav-user a { color: var(--fern); text-decoration: none; font-weight: 600; }
+
+.btn-ghost   { padding: 9px 20px; border: 1.5px solid var(--mist); border-radius: 8px; background: transparent; font-size: 14px; font-weight: 500; cursor: pointer; }
+.btn-primary { padding: 10px 22px; border: none; border-radius: 8px; background: var(--forest); color: var(--white); font-weight: 500; cursor: pointer; }
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 40px 60px;
+}
+
+        .policy-container {
+            background: #ffffff;
+            max-width: 800px;
+            width: 90%;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(26, 58, 42, 0.08);
+            border: 1px solid rgba(197, 163, 93, 0.2);
+        }
+
+        .policy-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .policy-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-green);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .policy-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .policy-card {
+            background: var(--soft-cream);
+            border-radius: 16px;
+            padding: 30px;
+            border-left: 5px solid var(--accent-gold);
+        }
+
+        .policy-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-green);
+            margin-bottom: 25px;
+        }
+
+        .policy-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .policy-item:last-child {
+            border-bottom: none;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .status-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 250px;
+        }
+
+        .refund-arrow {
+            color: #999;
+            margin: 0 15px;
+        }
+
+        .refund-detail {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        /* الألوان بناءً على الحالة */
+        .green-dot { background-color: var(--success-green); box-shadow: 0 0 10px rgba(39, 174, 96, 0.3); }
+        .orange-dot { background-color: var(--warning-orange); box-shadow: 0 0 10px rgba(243, 156, 18, 0.3); }
+        .red-dot { background-color: var(--danger-red); box-shadow: 0 0 10px rgba(231, 76, 60, 0.3); }
+
+        .note-box {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed var(--accent-gold);
+        }
+
+        @media (max-width: 600px) {
+            .policy-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .refund-arrow { display: none; }
+            .status-text { width: auto; }
+        }

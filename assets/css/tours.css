@@ -1,0 +1,151 @@
+:root {
+    --forest: #1a3a2a;
+    --earth: #f4f1ea;
+    --text: #333;
+    /* أضفت المتغيرات الناقصة عشان الـ Navbar يشتغل صح */
+    --fern: #4a7c59;
+    --text-light: #5a7a64;
+    --mist: #b8d4be;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--earth);
+    margin: 0;
+}
+
+/* --- Start Navbar Style (المعدل والمثبت) --- */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* بيحافظ على اللوجو شمال واليوزر يمين */
+  padding: 20px 48px;
+  background: rgba(253,252,250,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(74,124,89,0.12);
+  
+  /* إضافة دي ضرورية */
+  position: relative; 
+}
+
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 38px; height: 38px;
+  background: var(--forest);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.logo-text { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--forest); }
+.logo-text span { color: var(--fern); }
+
+.nav-links {
+  display: flex; 
+  gap: 36px; 
+  list-style: none;
+
+  /* الكود السحري للتوسط */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+}
+.nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-light); transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--forest); font-weight: 700; }
+
+.nav-user { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.nav-user a { color: var(--fern); text-decoration: none; font-weight: 600; }
+
+.btn-ghost   { padding: 9px 20px; border: 1.5px solid var(--mist); border-radius: 8px; background: transparent; font-size: 14px; font-weight: 500; cursor: pointer; }
+.btn-primary { padding: 10px 22px; border: none; border-radius: 8px; background: var(--forest); color: var(--white); font-weight: 500; cursor: pointer; }
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 40px 60px;
+}
+/* --- End Navbar Style --- */
+
+/* بقية الستايل الخاص بالبحث والكروت كما هو */
+.search-section { 
+    background: var(--forest); 
+    padding: 20px 5%; 
+    border-radius: 20px;
+    margin-top: 150px;
+    max-width: 900px;
+    color: #eee;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-label { font-size: 13px; font-weight: 600; color: #a3b18a; margin-bottom: 20px; display: block; }
+.search-bar { display: flex; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+.search-field { flex: 1; padding: 15px 24px; border-right: 1px solid rgba(0,0,0,0.08); }
+.search-field:last-child { border-right: none; }
+.search-field-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #888; margin-bottom: 5px; display: block; }
+.search-field input, .search-field select { border: none; outline: none; width: 100%; font-family: 'DM Sans', sans-serif; font-size: 15px; background: transparent; color: var(--text); }
+
+.search-btn { 
+    padding: 0 40px; 
+    background: #bc6c25; 
+    color: white; 
+    border: none; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: 0.3s;
+}
+.search-btn:hover { background: #dda15e; }
+
+.sort-bar { display: flex; gap: 12px; margin-top: 25px; flex-wrap: wrap; }
+.sort-btn { padding: 8px 22px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 100px; color: white; cursor: pointer; transition: 0.3s; font-size: 14px; }
+.sort-btn:hover { background: rgba(255,255,255,0.2); }
+
+.tours-container {
+    max-width: 1200px;
+    margin: 10px auto;
+    padding: 20px;
+}
+
+.header-section { text-align: center; margin-bottom: 50px; }
+.header-section h1 { font-family: 'Playfair Display'; font-size: 3rem; color: var(--forest); }
+
+.tours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.tour-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.tour-card:hover { transform: translateY(-5px); }
+.tour-img { width: 100%; height: 200px; object-fit: cover; }
+.tour-content { padding: 15px; }
+.tour-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; }
+.price { font-weight: bold; color: var(--forest); }
+
+.btn-details {
+    background: var(--forest);
+    color: white;
+    padding: 7px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .navbar { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .search-section { padding: 40px 24px; margin-top: 100px; }
+    .header-section h1 { font-size: 2rem; }
+}
